@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food.ru — Prototype Gallery</title>
+  <style>
+    :root {
+      --bg: #0e0e0e;
+      --surface: #181818;
+      --border: #2a2a2a;
+      --text: #f0ede6;
+      --muted: #888;
+      --accent-green: #1C6249;
+      --accent-yellow: #FAD860;
+      --accent-orange: #FF4F12;
+      --radius: 16px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      padding: 48px 24px 80px;
+    }
+
+    /* ── Header ── */
+    header {
+      max-width: 900px;
+      margin: 0 auto 56px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13px;
+      color: #0a0a0a;
+      letter-spacing: -0.03em;
+    }
+
+    .logo-text {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    .logo-text span { color: var(--accent-yellow); }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.5;
+      max-width: 540px;
+    }
+
+    /* ── Section titles ── */
+    .section {
+      max-width: 900px;
+      margin: 0 auto 48px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── Grid ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #444;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+    }
+
+    .card-thumb {
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 28px;
+      letter-spacing: -0.04em;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-thumb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.35));
+    }
+
+    .card-body {
+      padding: 18px 20px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-top: 4px;
+    }
+
+    .card-arrow {
+      margin-top: auto;
+      padding-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-yellow);
+      opacity: 0.7;
+      transition: opacity 0.15s;
+    }
+
+    .card:hover .card-arrow { opacity: 1; }
+
+    /* thumb color schemes */
+    .thumb-green  { background: #1C6249; color: #FAD860; }
+    .thumb-dark   { background: #1a1a1a; color: #FAD860; }
+    .thumb-orange { background: #FF4F12; color: #fff; }
+    .thumb-yellow { background: #FAD860; color: #0a0a0a; }
+    .thumb-teal   { background: #0D4F4F; color: #7FFFD4; }
+    .thumb-slate  { background: #1E2A38; color: #93C5FD; }
+
+    /* ── Footer ── */
+    footer {
+      max-width: 900px;
+      margin: 60px auto 0;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <div class="logo-mark">F</div>
+      <div class="logo-text">food<span>.ru</span></div>
+    </div>
+    <h1>Prototype Gallery</h1>
+    <p class="subtitle">Дизайн-прототипы продукта Food.ru — персонализированная экосистема питания. Нажмите на карточку, чтобы открыть интерактивный прототип.</p>
+  </header>
+
+  <!-- ── Mobile Prototypes ── -->
+  <section class="section">
+    <div class="section-label">📱 Мобильные прототипы</div>
+    <div class="grid">
+
+      <a class="card" href="foodru-mobile-user.html" target="_blank" rel="noopener">
+        <div class="card-thumb thumb-dark">
+          <span>FOOD</span>
+        </div>
+        <div class="card-body">
+          <div class="card-tag">B2C · Пользователь</div>
+          <div class="card-title">Мобильный прототип — Пользователь</div>
+          <div class="card-desc">Онбординг, персональные рекомендации рецептов, трекинг питания и план меню.</div>
+          <div class="card-arrow">Открыть прототип →</div>
+        </div>
+      </a>
+
+      <a class="card" href="foodru-mobile-nutritionist.html" target="_blank" rel="noopener">
+        <div class="card-thumb thumb-green">
+          <span>НУТР.</span>
+        </div>
+        <div class="card-body">
+          <div class="card-tag">B2B2C · Нутрициолог</div>
+          <div class="card-title">Мобильный прототип — Нутрициолог</div>
+          <div class="card-desc">Кабинет нутрициолога: ведение клиентов, составление планов питания, аналитика.</div>
+          <div class="card-arrow">Открыть прототип →</div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ── Storyboards ── -->
+  <section class="section">
+    <div class="section-label">🎬 Сторибоарды (пользовательские сценарии)</div>
+    <div class="grid">
+
+      <a class="card" href="foodru-storyboard-user.html" target="_blank" rel="noopener">
+        <div class="card-thumb thumb-slate">
+          <span style="font-size:16px;">USER FLOW</span>
+        </div>
+        <div class="card-body">
+          <div class="card-tag">B2C · Сценарий</div>
+          <div class="card-title">Сторибоард — Пользователь</div>
+          <div class="card-desc">Ключевые пользовательские сценарии: от регистрации до получения персонального плана питания.</div>
+          <div class="card-arrow">Открыть →</div>
+        </div>
+      </a>
+
+      <a class="card" href="foodru-storyboard-nutritionist.html" target="_blank" rel="noopener">
+        <div class="card-thumb thumb-teal">
+          <span style="font-size:16px;">NUTR FLOW</span>
+        </div>
+        <div class="card-body">
+          <div class="card-tag">B2B2C · Сценарий</div>
+          <div class="card-title">Сторибоард — Нутрициолог</div>
+          <div class="card-desc">Путь нутрициолога: регистрация на платформе, онбординг клиента, работа с рекомендациями ИИ.</div>
+          <div class="card-arrow">Открыть →</div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ── UI Kits ── -->
+  <section class="section">
+    <div class="section-label">🎨 UI-киты</div>
+    <div class="grid">
+
+      <a class="card" href="foodru-user-kit.html" target="_blank" rel="noopener">
+        <div class="card-thumb thumb-yellow">
+          <span>FOOD</span>
+        </div>
+        <div class="card-body">
+          <div class="card-tag">B2C · Дизайн-система</div>
+          <div class="card-title">UI Kit — Пользователь</div>
+          <div class="card-desc">Компоненты, цвета, типографика и паттерны пользовательского интерфейса приложения Food.ru.</div>
+          <div class="card-arrow">Открыть UI Kit →</div>
+        </div>
+      </a>
+
+      <a class="card" href="foodru-nutritionist-kit.html" target="_blank" rel="noopener">
+        <div class="card-thumb thumb-orange">
+          <span>NUTR</span>
+        </div>
+        <div class="card-body">
+          <div class="card-tag">B2B2C · Дизайн-система</div>
+          <div class="card-title">UI Kit — Нутрициолог</div>
+          <div class="card-desc">Компоненты и визуальный язык кабинета нутрициолога: карточки клиентов, графики, формы.</div>
+          <div class="card-arrow">Открыть UI Kit →</div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <footer>
+    <span>Food.ru Prototype · HSE Product Course 2025</span>
+    <span>6 прототипов · GitHub Pages</span>
+  </footer>
+
+</body>
+</html>
